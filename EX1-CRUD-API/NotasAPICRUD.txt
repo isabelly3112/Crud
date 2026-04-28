@@ -1,0 +1,3 @@
+API base:
+
+https://crudcrud.com/api/520ac7d4ce0e4345bbba1a856e498c19/unicorns

@@ -4,7 +4,7 @@ header('Content-Type: application/json; charset=utf-8');
 
 try {
     $endpoint = "https://crudcrud.com/api";
-    $token = "55267fe59a7d4ef4a7648933d96c142e";
+    $token = "b2da4ff2d33e401580d702bef24ad9e8";
     $resource = "unicorns";
     $API_BASE = $endpoint . "/" . $token . "/" . $resource;
 

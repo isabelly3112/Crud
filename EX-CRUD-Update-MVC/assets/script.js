@@ -1,34 +1,36 @@
-const form = document.getElementById('formUnicornio');
-const statusMsg = document.getElementById('mensagem');
-
-form.addEventListener('submit', async (event) => {
-    event.preventDefault(); 
-    
+document.getElementById('btn-atualizar').addEventListener('click', async () => {
     const dados = {
-        name: document.getElementById('nome').value,
-        age: parseInt(document.getElementById('idade').value),
-        colour: document.getElementById('cor').value
+        id: document.getElementById('unicorn-id').value,
+        name: document.getElementById('name').value,
+        age: document.getElementById('age').value,
+        colour: document.getElementById('colour').value
     };
 
-    statusMsg.innerText = "Enviando dados para o Back-End...";
+
+    exibirMensagem("Salvando informsções");
 
     try {
-        const resposta = await fetch('API-create.php', {
+        const conexao = await fetch('../index.php?action=update', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(dados) 
+            body: JSON.stringify(dados)
         });
+        
+        const resultado = await conexao.json();
 
-        const resultado = await resposta.json();
-
-        if (resposta.ok) {
-            statusMsg.innerText = "✅ Unicórnio salvo com sucesso! ID: " + resultado._id;
-            form.reset(); 
+        if (resultado.erro) {
+            exibirMensagem("Erro: " + resultado.mensagem);
         } else {
-            statusMsg.innerText = "Erro: " + (resultado.mensagem || "Erro desconhecido");
+            exibirMensagem("Sucesso: " + resultado.mensagem);
         }
-    } catch (erro) {
-        statusMsg.innerText = "Erro de conexão com o servidor.";
-        console.error(erro);
+    } catch (error) {
+        exibirMensagem("Erro ao comunicar com o servidor.");
     }
 });
+
+function exibirMensagem(texto, corFundo) {
+    const msgDiv = document.getElementById('mensagem');
+    msgDiv.style.display = 'block';
+    msgDiv.style.backgroundColor = corFundo;
+    msgDiv.innerText = texto;
+}
